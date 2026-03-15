@@ -1,0 +1,3 @@
+# Interdire l'accès direct aux fichiers de logs
+Order deny,allow
+Deny from all

@@ -1,0 +1,3 @@
+# Interdire l'accès direct aux fichiers de cache
+Order deny,allow
+Deny from all

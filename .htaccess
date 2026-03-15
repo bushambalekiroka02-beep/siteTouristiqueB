@@ -1,0 +1,35 @@
+# Configuration Apache pour le site touristique du Burundi
+
+# Désactiver l'affichage du contenu des répertoires
+Options -Indexes
+
+# Encodage par défaut
+AddDefaultCharset UTF-8
+
+# Empêcher l'accès direct aux fichiers sensibles (optionnel)
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+</IfModule>
+
+# Configuration du cache pour les ressources statiques (optionnel)
+<IfModule mod_expires.c>
+    ExpiresActive On
+    ExpiresByType image/jpeg "access plus 1 year"
+    ExpiresByType image/png "access plus 1 year"
+    ExpiresByType image/gif "access plus 1 year"
+    ExpiresByType text/css "access plus 1 month"
+    ExpiresByType application/javascript "access plus 1 month"
+</IfModule>
+
+# Compression Gzip (optionnel)
+<IfModule mod_deflate.c>
+    AddOutputFilterByType DEFLATE text/html text/plain text/xml text/css
+    AddOutputFilterByType DEFLATE application/javascript application/json
+</IfModule>
+
+# En-têtes de sécurité (optionnel)
+<IfModule mod_headers.c>
+    Header always set X-Frame-Options "SAMEORIGIN"
+    Header always set X-XSS-Protection "1; mode=block"
+    Header always set X-Content-Type-Options "nosniff"
+</IfModule>

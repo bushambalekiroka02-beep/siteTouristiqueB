@@ -1,0 +1,41 @@
+# Fichiers de configuration sensibles
+config.php
+
+# Fichiers uploadés par les utilisateurs
+images/uploads/*
+!images/uploads/.gitkeep
+
+# Fichiers de cache
+cache/*
+!cache/.gitkeep
+!cache/.htaccess
+
+# Fichiers de logs
+logs/*
+!logs/.gitkeep
+!logs/.htaccess
+
+# Fichiers système
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Fichiers IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Fichiers temporaires
+*.tmp
+*.bak
+*.log
+
+# Dépendances (si utilisation de Composer)
+/vendor/
+composer.lock
+
+# Fichiers de test
+/tests/coverage/
+phpunit.xml
